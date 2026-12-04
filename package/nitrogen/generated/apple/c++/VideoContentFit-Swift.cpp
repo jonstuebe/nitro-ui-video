@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/VideoContentFit-Swift.hpp>
-#include <Video/private/Video-Swift-Cxx-Umbrella.hpp>
+#include <NitroVideo/private/VideoContentFit-Swift.hpp>
+#include <NitroVideo/private/NitroVideo-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,18 +14,18 @@
 
 namespace margelo::nitro {
 
-  ::Video::VideoContentFit JSIConverter<::Video::VideoContentFit>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroVideo::VideoContentFit JSIConverter<::NitroVideo::VideoContentFit>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("contain"): return ::Video::VideoContentFit::fromRawValue(0);
-      case hashString("cover"): return ::Video::VideoContentFit::fromRawValue(1);
-      case hashString("fill"): return ::Video::VideoContentFit::fromRawValue(2);
+      case hashString("contain"): return ::NitroVideo::VideoContentFit::fromRawValue(0);
+      case hashString("cover"): return ::NitroVideo::VideoContentFit::fromRawValue(1);
+      case hashString("fill"): return ::NitroVideo::VideoContentFit::fromRawValue(2);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum VideoContentFit - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Video::VideoContentFit>::toJSI(jsi::Runtime& runtime, const ::Video::VideoContentFit& value) {
+  jsi::Value JSIConverter<::NitroVideo::VideoContentFit>::toJSI(jsi::Runtime& runtime, const ::NitroVideo::VideoContentFit& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"contain">(runtime);
       case 1: return createJSIString<"cover">(runtime);
@@ -35,7 +35,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Video::VideoContentFit>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroVideo::VideoContentFit>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

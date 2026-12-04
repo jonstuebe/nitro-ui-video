@@ -6,7 +6,7 @@
 ///
 internal import NitroModules
 internal import CxxStdlib
-internal import VideoAppleCxx
+internal import NitroVideoAppleCxx
 public import NitroUIRenderer
 
 /**
@@ -16,11 +16,11 @@ public import NitroUIRenderer
 @_expose(Cxx)
 public final class HybridVideoViewSpec_cxx: HybridViewSpec_cxx {
   /**
-   * The Swift <> C++ bridge's namespace (`margelo::nitro::app::video::swift_bridge`)
-   * from `VideoAppleCxx/VideoAppleCxx.h`.
+   * The Swift <> C++ bridge's namespace (`margelo::nitro::nitroui::video::swift_bridge`)
+   * from `NitroVideoAppleCxx/NitroVideoAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
-  public typealias bridge = margelo.nitro.app.video.swift_bridge
+  public typealias bridge = margelo.nitro.nitroui.video.swift_bridge
 
   /**
    * Holds the Swift implementation of `HybridVideoViewSpec`.
@@ -30,7 +30,7 @@ public final class HybridVideoViewSpec_cxx: HybridViewSpec_cxx {
   /**
    * Holds a weak pointer to the C++ class that wraps the Swift class.
    */
-  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__app__video__HybridVideoViewSpec_ = .init()
+  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__nitroui__video__HybridVideoViewSpec_ = .init()
 
   /**
    * Create a new `HybridVideoViewSpec_cxx` that wraps the given `HybridVideoViewSpec`.
@@ -72,13 +72,13 @@ public final class HybridVideoViewSpec_cxx: HybridViewSpec_cxx {
    * Gets (or creates) the C++ part of this Hybrid Object.
    * This handle keeps the original native object alive.
    */
-  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__app__video__HybridVideoViewSpec_ {
+  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__nitroui__video__HybridVideoViewSpec_ {
     let cached = __cxxPart.lock()
     if cached.use_count() > 0 {
       return cached
     }
-    let value = bridge.create_std__shared_ptr_margelo__nitro__app__video__HybridVideoViewSpec_(self.toUnsafe())
-    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__app__video__HybridVideoViewSpec_(value)
+    let value = bridge.create_std__shared_ptr_margelo__nitro__nitroui__video__HybridVideoViewSpec_(self.toUnsafe())
+    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__nitroui__video__HybridVideoViewSpec_(value)
     return value
   }
 
@@ -86,7 +86,7 @@ public final class HybridVideoViewSpec_cxx: HybridViewSpec_cxx {
   // metadata from two modules when the base belongs to an external module.
   @_expose(!Cxx)
   public override func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_ {
-    let own: bridge.std__shared_ptr_margelo__nitro__app__video__HybridVideoViewSpec_ = getCxxPart()
+    let own: bridge.std__shared_ptr_margelo__nitro__nitroui__video__HybridVideoViewSpec_ = getCxxPart()
     return bridge.upcast_VideoView_to_View(own)
   }
 
@@ -94,7 +94,7 @@ public final class HybridVideoViewSpec_cxx: HybridViewSpec_cxx {
   // TODO: Remove this adapter and call the instance method directly once
   // https://github.com/swiftlang/swift/pull/92862 is merged and supported by our Swift toolchain.
   @_spi(NitroCxx)
-  public static func getCxxPart(_ value: borrowing HybridVideoViewSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__app__video__HybridVideoViewSpec_ {
+  public static func getCxxPart(_ value: borrowing HybridVideoViewSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__nitroui__video__HybridVideoViewSpec_ {
     return value.getCxxPart()
   }
 
@@ -197,48 +197,48 @@ public final class HybridVideoViewSpec_cxx: HybridViewSpec_cxx {
     __implementation.timeUpdateInterval = timeUpdateInterval
   }
 
-  public final func getOnStatusChange() -> (margelo.nitro.app.video.swift_bridge.Callback_void___Video__VideoStatus)? {
+  public final func getOnStatusChange() -> (margelo.nitro.nitroui.video.swift_bridge.Callback_void___NitroVideo__VideoStatus)? {
     let value = __implementation.onStatusChange
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnStatusChange(onStatusChange: (margelo.nitro.app.video.swift_bridge.Callback_void___Video__VideoStatus)?) -> Void {
+  public final func setOnStatusChange(onStatusChange: (margelo.nitro.nitroui.video.swift_bridge.Callback_void___NitroVideo__VideoStatus)?) -> Void {
     __implementation.onStatusChange = onStatusChange.map { $0 }
   }
 
-  public final func getOnError() -> (margelo.nitro.app.video.swift_bridge.Callback_void_swift__String)? {
+  public final func getOnError() -> (margelo.nitro.nitroui.video.swift_bridge.Callback_void_swift__String)? {
     let value = __implementation.onError
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnError(onError: (margelo.nitro.app.video.swift_bridge.Callback_void_swift__String)?) -> Void {
+  public final func setOnError(onError: (margelo.nitro.nitroui.video.swift_bridge.Callback_void_swift__String)?) -> Void {
     __implementation.onError = onError.map { $0 }
   }
 
-  public final func getOnPlayingChange() -> (margelo.nitro.app.video.swift_bridge.Callback_void_bool)? {
+  public final func getOnPlayingChange() -> (margelo.nitro.nitroui.video.swift_bridge.Callback_void_bool)? {
     let value = __implementation.onPlayingChange
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnPlayingChange(onPlayingChange: (margelo.nitro.app.video.swift_bridge.Callback_void_bool)?) -> Void {
+  public final func setOnPlayingChange(onPlayingChange: (margelo.nitro.nitroui.video.swift_bridge.Callback_void_bool)?) -> Void {
     __implementation.onPlayingChange = onPlayingChange.map { $0 }
   }
 
-  public final func getOnTimeUpdate() -> (margelo.nitro.app.video.swift_bridge.Callback_void___Video__VideoTimeUpdate)? {
+  public final func getOnTimeUpdate() -> (margelo.nitro.nitroui.video.swift_bridge.Callback_void___NitroVideo__VideoTimeUpdate)? {
     let value = __implementation.onTimeUpdate
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnTimeUpdate(onTimeUpdate: (margelo.nitro.app.video.swift_bridge.Callback_void___Video__VideoTimeUpdate)?) -> Void {
+  public final func setOnTimeUpdate(onTimeUpdate: (margelo.nitro.nitroui.video.swift_bridge.Callback_void___NitroVideo__VideoTimeUpdate)?) -> Void {
     __implementation.onTimeUpdate = onTimeUpdate.map { $0 }
   }
 
-  public final func getOnPlayToEnd() -> (margelo.nitro.app.video.swift_bridge.Callback_void)? {
+  public final func getOnPlayToEnd() -> (margelo.nitro.nitroui.video.swift_bridge.Callback_void)? {
     let value = __implementation.onPlayToEnd
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnPlayToEnd(onPlayToEnd: (margelo.nitro.app.video.swift_bridge.Callback_void)?) -> Void {
+  public final func setOnPlayToEnd(onPlayToEnd: (margelo.nitro.nitroui.video.swift_bridge.Callback_void)?) -> Void {
     __implementation.onPlayToEnd = onPlayToEnd.map { $0 }
   }
 
@@ -247,7 +247,7 @@ public final class HybridVideoViewSpec_cxx: HybridViewSpec_cxx {
   public final func seekTo(seconds: Double, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.seekTo(seconds: seconds)
-      __outResult.initializeMemory(as: margelo.nitro.app.video.swift_bridge.Promise_double.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.video.swift_bridge.Promise_double.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())

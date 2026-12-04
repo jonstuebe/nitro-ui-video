@@ -5,28 +5,28 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/JHybridVideoViewSpec.hpp>
+#include <NitroVideo/private/JHybridVideoViewSpec.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Video/private/JVideoContentFit.hpp>
-#include <Video/private/JCallback_void_VideoStatus.hpp>
+#include <NitroVideo/private/JVideoContentFit.hpp>
+#include <NitroVideo/private/JCallback_void_VideoStatus.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
-#include <Video/private/JVideoStatus.hpp>
-#include <Video/private/JCallback_void_std__string.hpp>
-#include <Video/private/JCallback_void_bool.hpp>
-#include <Video/private/JCallback_void_VideoTimeUpdate.hpp>
-#include <Video/private/JVideoTimeUpdate.hpp>
-#include <Video/private/JCallback_void.hpp>
+#include <NitroVideo/private/JVideoStatus.hpp>
+#include <NitroVideo/private/JCallback_void_std__string.hpp>
+#include <NitroVideo/private/JCallback_void_bool.hpp>
+#include <NitroVideo/private/JCallback_void_VideoTimeUpdate.hpp>
+#include <NitroVideo/private/JVideoTimeUpdate.hpp>
+#include <NitroVideo/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::video {
+namespace margelo::nitro::nitroui::video {
 
   JHybridVideoViewSpec::~JHybridVideoViewSpec() = default;
 
@@ -153,49 +153,49 @@ namespace margelo::nitro::app::video {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jdouble /* timeUpdateInterval */)>("setTimeUpdateInterval");
     __method(_javaPart, CxxPart::getClass(), timeUpdateInterval);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoStatus::JavaPart>>> JHybridVideoViewSpec::getOnStatusChange() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoStatus::JavaPart>>>()>("getOnStatusChange");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoStatus::JavaPart>>> JHybridVideoViewSpec::getOnStatusChange() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoStatus::JavaPart>>>()>("getOnStatusChange");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridVideoViewSpec::setOnStatusChange(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoStatus::JavaPart>>>& onStatusChange) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoStatus::JavaPart>>> /* onStatusChange */)>("setOnStatusChange");
+  void JHybridVideoViewSpec::setOnStatusChange(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoStatus::JavaPart>>>& onStatusChange) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoStatus::JavaPart>>> /* onStatusChange */)>("setOnStatusChange");
     __method(_javaPart, CxxPart::getClass(), onStatusChange);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_std__string::JavaPart>>> JHybridVideoViewSpec::getOnError() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_std__string::JavaPart>>>()>("getOnError");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_std__string::JavaPart>>> JHybridVideoViewSpec::getOnError() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_std__string::JavaPart>>>()>("getOnError");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridVideoViewSpec::setOnError(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_std__string::JavaPart>>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_std__string::JavaPart>>> /* onError */)>("setOnError");
+  void JHybridVideoViewSpec::setOnError(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_std__string::JavaPart>>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_std__string::JavaPart>>> /* onError */)>("setOnError");
     __method(_javaPart, CxxPart::getClass(), onError);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_bool::JavaPart>>> JHybridVideoViewSpec::getOnPlayingChange() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_bool::JavaPart>>>()>("getOnPlayingChange");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_bool::JavaPart>>> JHybridVideoViewSpec::getOnPlayingChange() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_bool::JavaPart>>>()>("getOnPlayingChange");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridVideoViewSpec::setOnPlayingChange(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_bool::JavaPart>>>& onPlayingChange) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_bool::JavaPart>>> /* onPlayingChange */)>("setOnPlayingChange");
+  void JHybridVideoViewSpec::setOnPlayingChange(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_bool::JavaPart>>>& onPlayingChange) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_bool::JavaPart>>> /* onPlayingChange */)>("setOnPlayingChange");
     __method(_javaPart, CxxPart::getClass(), onPlayingChange);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoTimeUpdate::JavaPart>>> JHybridVideoViewSpec::getOnTimeUpdate() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoTimeUpdate::JavaPart>>>()>("getOnTimeUpdate");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoTimeUpdate::JavaPart>>> JHybridVideoViewSpec::getOnTimeUpdate() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoTimeUpdate::JavaPart>>>()>("getOnTimeUpdate");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridVideoViewSpec::setOnTimeUpdate(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoTimeUpdate::JavaPart>>>& onTimeUpdate) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void_VideoTimeUpdate::JavaPart>>> /* onTimeUpdate */)>("setOnTimeUpdate");
+  void JHybridVideoViewSpec::setOnTimeUpdate(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoTimeUpdate::JavaPart>>>& onTimeUpdate) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void_VideoTimeUpdate::JavaPart>>> /* onTimeUpdate */)>("setOnTimeUpdate");
     __method(_javaPart, CxxPart::getClass(), onTimeUpdate);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void::JavaPart>>> JHybridVideoViewSpec::getOnPlayToEnd() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void::JavaPart>>>()>("getOnPlayToEnd");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void::JavaPart>>> JHybridVideoViewSpec::getOnPlayToEnd() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void::JavaPart>>>()>("getOnPlayToEnd");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridVideoViewSpec::setOnPlayToEnd(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void::JavaPart>>>& onPlayToEnd) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::video::JCallback_void::JavaPart>>> /* onPlayToEnd */)>("setOnPlayToEnd");
+  void JHybridVideoViewSpec::setOnPlayToEnd(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void::JavaPart>>>& onPlayToEnd) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::video::JCallback_void::JavaPart>>> /* onPlayToEnd */)>("setOnPlayToEnd");
     __method(_javaPart, CxxPart::getClass(), onPlayToEnd);
   }
 
@@ -206,4 +206,4 @@ namespace margelo::nitro::app::video {
     return __result;
   }
 
-} // namespace margelo::nitro::app::video
+} // namespace margelo::nitro::nitroui::video

@@ -5,13 +5,13 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/JCallback_void_std__string.hpp>
+#include <NitroVideo/private/JCallback_void_std__string.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 
-namespace margelo::nitro::app::video {
+namespace margelo::nitro::nitroui::video {
 
   jni::local_ref<JCallback_void_std__string::JFunction_cxx> JCallback_void_std__string::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
@@ -53,4 +53,4 @@ namespace margelo::nitro::app::video {
 
   JCallback_void_std__string::JCallback_void_std__string(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::video
+} // namespace margelo::nitro::nitroui::video

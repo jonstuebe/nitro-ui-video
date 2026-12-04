@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "video"
   ],
   "apple": {
-    "moduleName": "Video"
+    "moduleName": "NitroVideo"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "video"
     ],
-    "cxxLibName": "Video"
+    "cxxLibName": "NitroVideo"
   },
   "ignorePaths": [
     "**/node_modules",

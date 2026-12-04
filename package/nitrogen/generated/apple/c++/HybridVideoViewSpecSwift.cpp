@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/HybridVideoViewSpecSwift.hpp>
+#include <NitroVideo/private/HybridVideoViewSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::app::video {
+namespace margelo::nitro::nitroui::video {
 
   std::string HybridVideoViewSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -58,11 +58,11 @@ namespace margelo::nitro::app::video {
     return _swiftPart.setNativeControls(nativeControls);
   }
 
-  ::Video::VideoContentFit HybridVideoViewSpecSwift::getContentFit() {
+  ::NitroVideo::VideoContentFit HybridVideoViewSpecSwift::getContentFit() {
     return _swiftPart.getContentFit();
   }
 
-  void HybridVideoViewSpecSwift::setContentFit(::Video::VideoContentFit contentFit) {
+  void HybridVideoViewSpecSwift::setContentFit(::NitroVideo::VideoContentFit contentFit) {
     return _swiftPart.setContentFit(contentFit);
   }
 
@@ -74,11 +74,11 @@ namespace margelo::nitro::app::video {
     return _swiftPart.setTimeUpdateInterval(timeUpdateInterval);
   }
 
-  swift::Optional<Callback<void(::Video::VideoStatus)>> HybridVideoViewSpecSwift::getOnStatusChange() {
+  swift::Optional<Callback<void(::NitroVideo::VideoStatus)>> HybridVideoViewSpecSwift::getOnStatusChange() {
     return _swiftPart.getOnStatusChange();
   }
 
-  void HybridVideoViewSpecSwift::setOnStatusChange(const swift::Optional<Callback<void(::Video::VideoStatus)>>& onStatusChange) {
+  void HybridVideoViewSpecSwift::setOnStatusChange(const swift::Optional<Callback<void(::NitroVideo::VideoStatus)>>& onStatusChange) {
     return _swiftPart.setOnStatusChange(onStatusChange);
   }
 
@@ -98,11 +98,11 @@ namespace margelo::nitro::app::video {
     return _swiftPart.setOnPlayingChange(onPlayingChange);
   }
 
-  swift::Optional<Callback<void(const ::Video::VideoTimeUpdate&)>> HybridVideoViewSpecSwift::getOnTimeUpdate() {
+  swift::Optional<Callback<void(const ::NitroVideo::VideoTimeUpdate&)>> HybridVideoViewSpecSwift::getOnTimeUpdate() {
     return _swiftPart.getOnTimeUpdate();
   }
 
-  void HybridVideoViewSpecSwift::setOnTimeUpdate(const swift::Optional<Callback<void(const ::Video::VideoTimeUpdate&)>>& onTimeUpdate) {
+  void HybridVideoViewSpecSwift::setOnTimeUpdate(const swift::Optional<Callback<void(const ::NitroVideo::VideoTimeUpdate&)>>& onTimeUpdate) {
     return _swiftPart.setOnTimeUpdate(onTimeUpdate);
   }
 
@@ -128,12 +128,12 @@ namespace margelo::nitro::app::video {
 
   // Constructor
 
-  ::Video::HybridVideoViewSpec_cxx HybridVideoViewSpecSwift::constructor() {
-    auto __result = ::Video::HybridVideoViewSpec_cxx::constructor();
+  ::NitroVideo::HybridVideoViewSpec_cxx HybridVideoViewSpecSwift::constructor() {
+    auto __result = ::NitroVideo::HybridVideoViewSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::Video::HybridVideoViewSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroVideo::HybridVideoViewSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridVideoViewSpecSwift::Class::get() {
@@ -156,4 +156,4 @@ namespace margelo::nitro::app::video {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::app::video
+} // namespace margelo::nitro::nitroui::video

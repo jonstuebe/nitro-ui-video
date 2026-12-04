@@ -5,18 +5,18 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/VideoTimeUpdate-Swift.hpp>
-#include <Video/private/Video-Swift-Cxx-Umbrella.hpp>
+#include <NitroVideo/private/VideoTimeUpdate-Swift.hpp>
+#include <NitroVideo/private/NitroVideo-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Video::VideoTimeUpdate JSIConverter<::Video::VideoTimeUpdate>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroVideo::VideoTimeUpdate JSIConverter<::NitroVideo::VideoTimeUpdate>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Video::VideoTimeUpdate::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "currentTime"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "bufferedPosition"))));
+    return ::NitroVideo::VideoTimeUpdate::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "currentTime"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "bufferedPosition"))));
   }
 
-  jsi::Value JSIConverter<::Video::VideoTimeUpdate>::toJSI(jsi::Runtime& runtime, const ::Video::VideoTimeUpdate& value) {
+  jsi::Value JSIConverter<::NitroVideo::VideoTimeUpdate>::toJSI(jsi::Runtime& runtime, const ::NitroVideo::VideoTimeUpdate& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "currentTime"), JSIConverter<double>::toJSI(runtime, value.getCurrentTime_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "duration"), JSIConverter<double>::toJSI(runtime, value.getDuration_cxx()));
@@ -24,7 +24,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::Video::VideoTimeUpdate>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroVideo::VideoTimeUpdate>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

@@ -8,13 +8,13 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import VideoAppleCxx
+internal import NitroVideoAppleCxx
 
-public typealias Promise_void = margelo.nitro.app.video.swift_bridge.Promise_void
+public typealias Promise_void = margelo.nitro.nitroui.video.swift_bridge.Promise_void
 
 extension Promise_void {
   public typealias T = Void
-  private typealias bridge = margelo.nitro.app.video.swift_bridge
+  private typealias bridge = margelo.nitro.nitroui.video.swift_bridge
 
   public func __nitroResolve(result: ()) {
     resolve()

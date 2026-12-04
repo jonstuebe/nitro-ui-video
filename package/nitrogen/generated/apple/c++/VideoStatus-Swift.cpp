@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/VideoStatus-Swift.hpp>
-#include <Video/private/Video-Swift-Cxx-Umbrella.hpp>
+#include <NitroVideo/private/VideoStatus-Swift.hpp>
+#include <NitroVideo/private/NitroVideo-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,18 +14,18 @@
 
 namespace margelo::nitro {
 
-  ::Video::VideoStatus JSIConverter<::Video::VideoStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroVideo::VideoStatus JSIConverter<::NitroVideo::VideoStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("idle"): return ::Video::VideoStatus::fromRawValue(0);
-      case hashString("loading"): return ::Video::VideoStatus::fromRawValue(1);
-      case hashString("readyToPlay"): return ::Video::VideoStatus::fromRawValue(2);
+      case hashString("idle"): return ::NitroVideo::VideoStatus::fromRawValue(0);
+      case hashString("loading"): return ::NitroVideo::VideoStatus::fromRawValue(1);
+      case hashString("readyToPlay"): return ::NitroVideo::VideoStatus::fromRawValue(2);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum VideoStatus - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Video::VideoStatus>::toJSI(jsi::Runtime& runtime, const ::Video::VideoStatus& value) {
+  jsi::Value JSIConverter<::NitroVideo::VideoStatus>::toJSI(jsi::Runtime& runtime, const ::NitroVideo::VideoStatus& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"idle">(runtime);
       case 1: return createJSIString<"loading">(runtime);
@@ -35,7 +35,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Video::VideoStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroVideo::VideoStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/JVideoStatus.hpp>
+#include <NitroVideo/private/JVideoStatus.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::video::JVideoStatus> JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::video::JVideoStatus::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::video::JVideoStatus> JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::video::JVideoStatus::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::video::JVideoStatus> JSIConverter<jni::alias_ref<margelo::nitro::app::video::JVideoStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::video::JVideoStatus::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::video::JVideoStatus> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::video::JVideoStatus>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::video::JVideoStatus::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoStatus>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoStatus>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("idle"): return 0;
@@ -31,7 +31,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoStatus>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::video::JVideoStatus> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoStatus>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::video::JVideoStatus> value) {
     switch (value->value()) {
       case 0: return createJSIString<"idle">(runtime);
       case 1: return createJSIString<"loading">(runtime);
@@ -41,7 +41,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoStatus>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoStatus>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

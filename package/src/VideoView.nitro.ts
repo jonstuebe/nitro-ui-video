@@ -6,9 +6,8 @@ export * from '#nitro/VideoView'
 
 /**
  * A video player: AVPlayer in an AVPlayerViewController's view on iOS,
- * Media3 ExoPlayer in a `PlayerView` on Android. nitro-ui 0.3.0 has no
- * video. Modelled on Expo's `VideoView` and `VideoPlayer`, with the player
- * owned by the view.
+ * Media3 ExoPlayer in a `PlayerView` on Android. Modelled on Expo's
+ * `VideoView` and `VideoPlayer`, with the player owned by the view.
  *
  * The player exists while the view is in a window. Leaving the window
  * releases it; coming back opens the source again at the same time.

@@ -8,13 +8,13 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import VideoAppleCxx
+internal import NitroVideoAppleCxx
 
-public typealias Promise_double = margelo.nitro.app.video.swift_bridge.Promise_double
+public typealias Promise_double = margelo.nitro.nitroui.video.swift_bridge.Promise_double
 
 extension Promise_double {
   public typealias T = Double
-  private typealias bridge = margelo.nitro.app.video.swift_bridge
+  private typealias bridge = margelo.nitro.nitroui.video.swift_bridge
 
   public func __nitroResolve(result: Double) {
     resolve(consuming: result)

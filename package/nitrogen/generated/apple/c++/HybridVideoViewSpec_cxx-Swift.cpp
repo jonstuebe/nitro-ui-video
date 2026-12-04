@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/HybridVideoViewSpec_cxx-Swift.hpp>
-#include <Video/private/Video-Swift-Cxx-Umbrella.hpp>
-#include <Video/private/HybridVideoViewSpecSwift.hpp>
+#include <NitroVideo/private/HybridVideoViewSpec_cxx-Swift.hpp>
+#include <NitroVideo/private/NitroVideo-Swift-Cxx-Umbrella.hpp>
+#include <NitroVideo/private/HybridVideoViewSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::Video::HybridVideoViewSpec_cxx JSIConverter<::Video::HybridVideoViewSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::app::video::HybridVideoViewSpecSwift>>::fromJSI(runtime, value);
-    return ::Video::HybridVideoViewSpec_cxx::fromUnsafe(margelo::nitro::app::video::swift_bridge::get_std__shared_ptr_margelo__nitro__app__video__HybridVideoViewSpec_(hybridSpec));
+  ::NitroVideo::HybridVideoViewSpec_cxx JSIConverter<::NitroVideo::HybridVideoViewSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::video::HybridVideoViewSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroVideo::HybridVideoViewSpec_cxx::fromUnsafe(margelo::nitro::nitroui::video::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__video__HybridVideoViewSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::Video::HybridVideoViewSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::Video::HybridVideoViewSpec_cxx& value) {
-    auto hybridSpec = ::Video::HybridVideoViewSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::video::HybridVideoViewSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroVideo::HybridVideoViewSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroVideo::HybridVideoViewSpec_cxx& value) {
+    auto hybridSpec = ::NitroVideo::HybridVideoViewSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::video::HybridVideoViewSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::Video::HybridVideoViewSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::video::HybridVideoViewSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroVideo::HybridVideoViewSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::video::HybridVideoViewSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

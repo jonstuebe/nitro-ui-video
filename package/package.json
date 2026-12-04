@@ -1,16 +1,75 @@
 {
-  "name": "app-video",
-  "version": "0.0.0",
-  "private": true,
+  "name": "nitro-ui-video",
+  "version": "0.1.0",
+  "description": "Video playback for NitroUI apps on iOS and Android: a VideoView for MP4 and HLS, on AVPlayer and Media3 ExoPlayer.",
+  "keywords": [
+    "nitro-ui",
+    "nitroui",
+    "nitro",
+    "nitro-modules",
+    "video",
+    "player",
+    "video-player",
+    "hls",
+    "avplayer",
+    "exoplayer",
+    "media3",
+    "ios",
+    "android"
+  ],
+  "homepage": "https://github.com/jonstuebe/nitro-ui-video#readme",
+  "bugs": {
+    "url": "https://github.com/jonstuebe/nitro-ui-video/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonstuebe/nitro-ui-video.git",
+    "directory": "package"
+  },
+  "license": "MIT",
+  "author": "Jon Stuebe",
   "type": "module",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
   },
   "imports": {
     "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
   },
-  "dependencies": {
+  "files": [
+    "src",
+    "ios",
+    "android",
+    "nitrogen/generated",
+    "nitro.json",
+    "Package.swift",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "nitro-core": ">=1.0.0-alpha.0 <2.0.0",
+    "nitro-ui-renderer": ">=0.3.0 <1.0.0",
+    "react": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-ui-renderer": "0.3.0"
+    "nitro-ui-cli": "0.3.0",
+    "nitro-ui-renderer": "0.3.0",
+    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "react": "19.3.0",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "specs": "nitrogen . --out nitrogen/generated",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

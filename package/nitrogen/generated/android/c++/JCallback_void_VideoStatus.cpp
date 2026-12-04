@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/JCallback_void_VideoStatus.hpp>
+#include <NitroVideo/private/JCallback_void_VideoStatus.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Video/private/JVideoStatus.hpp>
+#include <NitroVideo/private/JVideoStatus.hpp>
 
-namespace margelo::nitro::app::video {
+namespace margelo::nitro::nitroui::video {
 
   jni::local_ref<JCallback_void_VideoStatus::JFunction_cxx> JCallback_void_VideoStatus::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_VideoStatus::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::video::JVideoStatus>>::Type status) const {
+  JNIRetainedValue<void>::Type JCallback_void_VideoStatus::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::video::JVideoStatus>>::Type status) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JVideoStatus>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::video::JVideoStatus>>::borrow(status));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::video::JVideoStatus>>::borrow(status));
   }
 
   jni::local_ref<JCallback_void_VideoStatus::JavaPart> JCallback_void_VideoStatus::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::video {
 
   JCallback_void_VideoStatus::JCallback_void_VideoStatus(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::video
+} // namespace margelo::nitro::nitroui::video

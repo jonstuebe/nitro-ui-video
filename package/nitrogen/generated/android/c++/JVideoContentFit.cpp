@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/JVideoContentFit.hpp>
+#include <NitroVideo/private/JVideoContentFit.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::video::JVideoContentFit> JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::video::JVideoContentFit::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::video::JVideoContentFit> JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::video::JVideoContentFit::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::video::JVideoContentFit> JSIConverter<jni::alias_ref<margelo::nitro::app::video::JVideoContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::video::JVideoContentFit::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::video::JVideoContentFit> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::video::JVideoContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::video::JVideoContentFit::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoContentFit>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoContentFit>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("contain"): return 0;
@@ -31,7 +31,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoContentFit>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::video::JVideoContentFit> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoContentFit>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::video::JVideoContentFit> value) {
     switch (value->value()) {
       case 0: return createJSIString<"contain">(runtime);
       case 1: return createJSIString<"cover">(runtime);
@@ -41,7 +41,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoContentFit>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoContentFit>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

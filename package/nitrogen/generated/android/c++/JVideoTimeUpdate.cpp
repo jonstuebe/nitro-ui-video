@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/JVideoTimeUpdate.hpp>
+#include <NitroVideo/private/JVideoTimeUpdate.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -13,12 +13,12 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::video::JVideoTimeUpdate> JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoTimeUpdate>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::video::JVideoTimeUpdate> JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoTimeUpdate>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::video::JVideoTimeUpdate::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "currentTime"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "bufferedPosition"))));
+    return margelo::nitro::nitroui::video::JVideoTimeUpdate::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "currentTime"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "bufferedPosition"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoTimeUpdate>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::video::JVideoTimeUpdate> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoTimeUpdate>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::video::JVideoTimeUpdate> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "currentTime"), JSIConverter<jdouble>::toJSI(runtime, value->getCurrentTime()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "duration"), JSIConverter<jdouble>::toJSI(runtime, value->getDuration()));
@@ -26,7 +26,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::video::JVideoTimeUpdate>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::video::JVideoTimeUpdate>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

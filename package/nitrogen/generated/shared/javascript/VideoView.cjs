@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get VideoView() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.video.VideoView')
+      hybridClass = NitroModules.getHybridClass('nitroui.video.VideoView')
     }
     return hybridClass
   },

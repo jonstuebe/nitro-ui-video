@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Video/private/JCallback_void_VideoTimeUpdate.hpp>
+#include <NitroVideo/private/JCallback_void_VideoTimeUpdate.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Video/private/JVideoTimeUpdate.hpp>
+#include <NitroVideo/private/JVideoTimeUpdate.hpp>
 
-namespace margelo::nitro::app::video {
+namespace margelo::nitro::nitroui::video {
 
   jni::local_ref<JCallback_void_VideoTimeUpdate::JFunction_cxx> JCallback_void_VideoTimeUpdate::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_VideoTimeUpdate::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::video::JVideoTimeUpdate>>::Type update) const {
+  JNIRetainedValue<void>::Type JCallback_void_VideoTimeUpdate::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::video::JVideoTimeUpdate>>::Type update) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JVideoTimeUpdate>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::video::JVideoTimeUpdate>>::borrow(update));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::video::JVideoTimeUpdate>>::borrow(update));
   }
 
   jni::local_ref<JCallback_void_VideoTimeUpdate::JavaPart> JCallback_void_VideoTimeUpdate::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::video {
 
   JCallback_void_VideoTimeUpdate::JCallback_void_VideoTimeUpdate(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::video
+} // namespace margelo::nitro::nitroui::video

@@ -7,15 +7,15 @@
 
 public import NitroModules
 internal import CxxStdlib
-internal import VideoAppleCxx
+internal import NitroVideoAppleCxx
 
-public typealias Callback_void_bool = margelo.nitro.app.video.swift_bridge.Callback_void_bool
+public typealias Callback_void_bool = margelo.nitro.nitroui.video.swift_bridge.Callback_void_bool
 
 extension Callback_void_bool {
   public typealias Arguments = (Bool)
   public typealias Return = Void
-  public typealias AsyncResult = margelo.nitro.app.video.swift_bridge.Promise_void
-  private typealias bridge = margelo.nitro.app.video.swift_bridge
+  public typealias AsyncResult = margelo.nitro.nitroui.video.swift_bridge.Promise_void
+  private typealias bridge = margelo.nitro.nitroui.video.swift_bridge
 
   public borrowing func __nitroCallSync(_ arguments: Arguments) throws -> Return {
     let __result = bridge.callSync_Callback_void_bool(self, arguments)
