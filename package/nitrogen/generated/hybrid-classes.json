@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "VideoView": {
+      "android": {
+        "implementation": {
+          "className": "HybridVideoView"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridVideoView"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}
