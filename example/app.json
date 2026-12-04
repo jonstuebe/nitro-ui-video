@@ -1,0 +1,6 @@
+{
+  "name": "VideoExample",
+  "modules": [
+    "Modules/*"
+  ]
+}
