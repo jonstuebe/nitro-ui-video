@@ -10,7 +10,7 @@ import {
   VideoView,
   type VideoViewHandle,
 } from 'nitro-ui-video'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 
 // Public test streams: a 10-second MP4 from ExoPlayer's test media, Apple's
 // HLS sample, a file that isn't there (the bucket answers 403), and a URL
@@ -26,6 +26,13 @@ const sourceIds = Object.keys(sources) as SourceId[]
 const sourceTitles: Record<SourceId, string> = { mp4: 'MP4', hls: 'HLS', broken: 'Broken', badScheme: 'ftp://' }
 
 const fits: ReadonlyArray<VideoContentFit> = ['contain', 'cover', 'fill']
+
+// The view's shape, so contentFit shows against 16:9 sources.
+const aspects = [
+  { label: '16:9', ratio: 16 / 9 },
+  { label: '1:1', ratio: 1 },
+  { label: '21:9', ratio: 21 / 9 },
+] as const
 
 const seconds = (value: number): string => `${value.toFixed(1)} s`
 
@@ -80,7 +87,8 @@ export function App() {
 
   const video = useRef<VideoViewHandle>(null)
   const [shown, setShown] = useState(true)
-  const [source, setSource] = useState<SourceId>('mp4')
+  const [source, setSource] = useState<SourceId | null>('mp4')
+  const [aspect, setAspect] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false)
   const [loop, setLoop] = useState(false)
@@ -92,14 +100,27 @@ export function App() {
   const [ends, setEnds] = useState(0)
   const [seeking, setSeeking] = useState(false)
   const [seekResult, setSeekResult] = useState('No seek yet.')
+  const [interval, setInterval_] = useState(0.5)
+  const [statusLog, setStatusLog] = useState<string[]>([])
+  const [playingLog, setPlayingLog] = useState<string[]>([])
+  const [ticks, setTicks] = useState({ count: 0, last: 0, gap: 0 })
 
   // A new source starts from the beginning, paused.
-  const chooseSource = (id: SourceId) => {
+  const chooseSource = (id: SourceId | null) => {
     setSource(id)
     setPlaying(false)
     setError(undefined)
     setTime({ currentTime: 0, duration: 0, bufferedPosition: 0 })
     setEnds(0)
+    setStatusLog([])
+    setPlayingLog([])
+    setTicks({ count: 0, last: 0, gap: 0 })
+  }
+
+  // Switch source and seek right away, before the new source has loaded: NOT_LOADED.
+  const switchAndSeek = (id: SourceId) => {
+    chooseSource(id)
+    setTimeout(() => void seekTo(2), 30)
   }
 
   const seekTo = async (to: number) => {
@@ -129,7 +150,9 @@ export function App() {
 
   return (
     <ScrollView layout={{ flex: 1 }} style={{ background: dark ? 'black' : '#f2f2f7' }}>
-      <View layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24, paddingHorizontal: 20, gap: 8 }}>
+      <ScrollViewContent
+        layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24, paddingHorizontal: 20, gap: 8 }}
+      >
         <Text fontSize={28} color={dark ? 'white' : 'black'}>
           nitro-ui-video
         </Text>
@@ -143,29 +166,44 @@ export function App() {
             <Button key={id} label={`${id === source ? '● ' : ''}${sourceTitles[id]}`} onPress={() => chooseSource(id)} />
           ))}
         </Row>
+        <Row>
+          <Button label={`${source === null ? '● ' : ''}No source (null)`} onPress={() => chooseSource(null)} />
+          <Button
+            label={`Shape: ${aspects[aspect]!.label}`}
+            onPress={() => setAspect((a) => (a + 1) % aspects.length)}
+          />
+        </Row>
 
         {shown && (
           <VideoView
             ref={video}
             // A definite width: NitroUI's layout doesn't derive a height from
             // aspectRatio and a stretched width alone.
-            layout={{ width: '100%', aspectRatio: 16 / 9 }}
+            layout={{ width: '100%', aspectRatio: aspects[aspect]!.ratio }}
             style={{ cornerRadius: 12 }}
-            source={sources[source]}
+            source={source === null ? null : sources[source]}
             playing={playing}
             muted={muted}
             loop={loop}
             nativeControls={nativeControls}
             contentFit={contentFit}
-            timeUpdateInterval={0.5}
+            timeUpdateInterval={interval}
             onStatusChange={(next) => {
+              setStatusLog((log) => [...log, next].slice(-6))
               setStatus(next)
               setError(undefined)
             }}
             onError={(e) => setError(describe(e))}
             // The native controls, the end and errors change it too; the state follows.
-            onPlayingChange={setPlaying}
-            onTimeUpdate={setTime}
+            onPlayingChange={(isPlaying) => {
+              setPlayingLog((log) => [...log, isPlaying ? 'true' : 'false'].slice(-6))
+              setPlaying(isPlaying)
+            }}
+            onTimeUpdate={(update) => {
+              setTime(update)
+              const now = Date.now()
+              setTicks((t) => ({ count: t.count + 1, last: now, gap: t.last === 0 ? 0 : now - t.last }))
+            }}
             onPlayToEnd={() => setEnds((n) => n + 1)}
           />
         )}
@@ -177,6 +215,9 @@ export function App() {
           text={`Playing: ${playing ? 'yes' : 'no'} · ${seconds(time.currentTime)} / ${seconds(time.duration)} · buffered ${seconds(time.bufferedPosition)}`}
         />
         <Line text={`Reached the end: ${ends} time${ends === 1 ? '' : 's'}`} />
+        <Line text={`Status log: ${statusLog.join(' → ') || '—'}`} />
+        <Line text={`Playing log: ${playingLog.join(', ') || '—'}`} />
+        <Line text={`Time updates: ${ticks.count} · last gap ${ticks.gap} ms`} />
 
         <Section title="Props" />
         <Row>
@@ -204,6 +245,18 @@ export function App() {
           />
         </Row>
 
+        <Row>
+          <Button
+            label={`Interval: ${interval} s`}
+            onPress={() => setInterval_((i) => (i === 0.5 ? 2 : i === 2 ? 0 : 0.5))}
+          />
+          <Button label="Reset logs" onPress={() => {
+            setStatusLog([])
+            setPlayingLog([])
+            setTicks({ count: 0, last: 0, gap: 0 })
+          }} />
+        </Row>
+
         <Section title="seekTo" />
         <Row>
           <Button label="−5 s" disabled={!shown || seeking} onPress={() => seekTo(time.currentTime - 5)} />
@@ -211,11 +264,16 @@ export function App() {
           <Button label="Near end" disabled={!shown || seeking} onPress={() => seekTo(Math.max(time.duration - 2, 0))} />
           <Button label="Twice" disabled={!shown || seeking} onPress={seekTwice} />
         </Row>
+        <Row>
+          <Button label="To 3 s" disabled={!shown || seeking} onPress={() => seekTo(3)} />
+          <Button label="HLS + seek" disabled={!shown || seeking} onPress={() => switchAndSeek('hls')} />
+          <Button label="MP4 + seek" disabled={!shown || seeking} onPress={() => switchAndSeek('mp4')} />
+        </Row>
         <Line text={seeking ? 'Seeking…' : seekResult} />
         <Text fontSize={13} color={0x8e8e93ff}>
           Seek on the broken source, or before it loads, to see NOT_LOADED.
         </Text>
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
